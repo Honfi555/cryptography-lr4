@@ -4,15 +4,13 @@
 """
 from typing import List
 
-from static import DES_KEY, DES_MODE, DES_IV
+from static import DES_KEY
 
 
 class DESConfig:
 	"""Класс для хранения конфигурации DES из .env файла"""
 	# Статические переменные из .env
-	KEY = DES_KEY # Ключ шифрования по умолчанию
-	MODE = DES_MODE
-	IV = DES_IV 				# Вектор инициализации (для CBC режима)
+	KEY = DES_KEY # Ключ шифрования
 
 	# Таблица начальной перестановки IP
 	IP = [
@@ -357,7 +355,6 @@ class DES:
 		return plaintext.rstrip()
 
 
-# Статические методы для быстрого доступа
 class DESEncryptor:
 	"""Класс-обертка со статическими методами"""
 
@@ -411,10 +408,9 @@ if __name__ == '__main__':
 	# Пример использования
 	print("=== Тестирование DES ===")
 	print(f"Ключ из .env: {DESConfig.KEY}")
-	print(f"Режим: {DESConfig.MODE}")
 
 	# Тест с примером
-	plaintext = "botanica"
+	plaintext = "botanica room"
 	key = "ecliptic"
 
 	print(f"\nОткрытый текст: {plaintext}")

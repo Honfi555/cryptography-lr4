@@ -1,8 +1,7 @@
-# examples.py
 """
 Примеры использования DES шифрования
 """
-from des_encryptor import DES, DESEncryptor, DESConfig
+from des_encryptor import DES, DESConfig, DESEncryptor
 
 
 def example_1_basic():
